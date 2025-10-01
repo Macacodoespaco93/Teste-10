@@ -1,0 +1,4 @@
+def test_get_product_returns_200(client, sample_product):
+    response = client.get(f'/api/v1/products/{sample_product.id}')
+    assert response.status_code == 200
+    assert response.json['name'] == sample_product.name
